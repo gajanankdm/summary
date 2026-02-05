@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Search Player</label>
+      <input
+      [(ngModel)]="searchValue"
+        type="text"
+        class="form-control"
+        placeholder="Search by name or country"
+      >
+    </div>
+  </div>
+
+ 
+      <table class="table table-hover mb-0 text-center">
+        <thead class="table-secondary">
+          <tr>
+            <th>Sr No</th>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of plyrArr|filter:searchValue; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td class="fw-semibold">{{ c.name }}</td>
+            <td>
+              <span>{{ c.country }}</span>
+            </td>
+            <td>{{ c.role }}</td>
+          </tr>
+        </tbody>
+      </table>
+ 
